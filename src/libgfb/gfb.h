@@ -26,8 +26,17 @@ typedef struct
     u32	 			max_pixels; // Total Max Pixels
 } _element;
 
-/* Shape */
+typedef _element **controls_t;
+
+/* Controls/Shape Aliases */
+
+typedef _element *form_t;
+typedef _element *icon_t;
 typedef _element *shape_t;
+typedef _element *image_t;
+typedef _element *label_t;;
+typedef _element *button_t;
+typedef _element *textbox_t;
 
 /* Framebuffer */
 typedef _element *fb_t;

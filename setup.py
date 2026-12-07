@@ -84,10 +84,12 @@ iso_cmds = [
     "rm -rf esp.img iso"
 ]
 
+print("\x1b[32mEFI Successfully Created!\x1b[39m")
+
 if "--iso" in sys.argv:
     for cmd in iso_cmds:
         subprocess.run(cmd, shell = True)
+        
+    print("\x1b[32mISO Successfully Created!\x1b[39m")
 
 # if "--2usb" in sys.argv:
-
-print("\x1b[32mISO Successfully Created!\x1b[39m")

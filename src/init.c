@@ -61,7 +61,7 @@ public fn Init_FSL()
     print(L"[ + ] Screen Resolution: "), PrintU32(_FSLEFI_->resolution.x), print(L"/"), PrintU32(_FSLEFI_->resolution.y), println(NULL);
 
     init_fsl_theme();
-    place_bold_text(80, 300, 8, 8, 0x00ff0000, 0x00535f46, SYSTEM_USER_NAME);
+    place_bold_text(80, 300, 8, 8, 0x00ffffff, 0x00535f46, SYSTEM_USER_NAME);
 }
 
 public fn init_gfb(fsl_efi *fsl)

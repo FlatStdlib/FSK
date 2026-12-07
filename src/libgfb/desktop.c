@@ -72,9 +72,9 @@ public fn create_info_box()
         for(int x = start_x; x < end_x; x++)
             draw_pixel(0, 0, y, x, 0x00535f46);
 
-    place_bold_text(25, 145, 8, 8, 0x00ff0000, 0x00535f46, L"[ info and settings ]");
-    place_bold_text(25, 260, 8, 8, 0x00ff0000, 0x00535f46, L"screen size ");
-    place_bold_text(25, 300, 8, 8, 0x00ff0000, 0x00535f46, L"user ");
+    place_bold_text(25, 145, 8, 8, 0x00ffffff, 0x00535f46, L"[ info and settings ]");
+    place_bold_text(25, 260, 8, 8, 0x00ffffff, 0x00535f46, L"screen size ");
+    place_bold_text(25, 300, 8, 8, 0x00ffffff, 0x00535f46, L"user ");
 }
 
 public fn create_terminal()
@@ -89,16 +89,18 @@ public fn create_terminal()
         for(int x = start_x; x < end_x; x++)
             draw_pixel(0, 0, x, y, 0x00535f46);
 
-    for(int y = start_y; y < start_y + 5; y++)
-        for(int x = start_x; x < start_x + 5; x++)
-            draw_pixel(0, 0, x, y, 0x00535f46);
+    for(int y = start_y; y < start_y +20; y++)
+        for(int x = start_x; x < end_x; x++)
+            draw_pixel(0, 0, x, y, 0x00ff0000);
 
-    place_bold_text(start_x + 35, start_y + 35, 8, 8, 0x00000000, 0x00535f46, L"terminal");
+    place_bold_text(start_x + 20, start_y + 5, 8, 8, 0x00ffffff, 0x00535f46, L"terminal");
+    place_bold_text(end_x - 15, start_y + 5, 8, 8, 0x00ffffff, 0x00535f46, L"x");
+    place_bold_text(end_x - 25, start_y + 5, 8, 8, 0x00ffffff, 0x00535f46, L"m");
 }
 
 public fn get_cpu_info()
 {
-    place_bold_text(25, 180, 8, 8, 0x00ff0000, 0x00535f46, L"cpu ");
+    place_bold_text(25, 180, 8, 8, 0x00ffffff, 0x00535f46, L"cpu ");
     register u32 r asm("eax") = 0;
     asm("cpuid");
     register u32 ebx asm("ebx");
@@ -115,10 +117,10 @@ public fn get_cpu_info()
         vendor16[i] = (CHAR16)vendor[i];
 
     vendor16[12] = L'\0';
-    place_bold_text(50, 180, 8, 8, 0x00ff0000, 0x00535f46, vendor16);
+    place_bold_text(50, 180, 8, 8, 0x00ffffff, 0x00535f46, vendor16);
 
     /* Cores */
-    place_bold_text(25, 220, 8, 8, 0x00ff0000, 0x00535f46, L"cores ");
+    place_bold_text(25, 220, 8, 8, 0x00ffffff, 0x00535f46, L"cores ");
     register u32 v asm("eax") = 1;
     asm("cpuid");
     register u32 eebx asm("ebx");
@@ -129,7 +131,7 @@ public fn get_cpu_info()
     string n = int_to_str(cores);
 
     vendor16[5] = L'\0';
-    place_bold_text(50, 220, 8, 8, 0x00ff0000, 0x00535f46, n);
+    place_bold_text(50, 220, 8, 8, 0x00ffffff, 0x00535f46, n);
 
     _pfree(n);
 }

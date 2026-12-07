@@ -20,6 +20,32 @@ extern EFI_GRAPHICS_OUTPUT_PROTOCOL *vGop;
 #define BLINK_INTERVAL (CPU_HZ)
 
 typedef struct {
+    unsigned long rax;
+    unsigned long rbx;
+    unsigned long rcx;
+    unsigned long rdx;
+
+    unsigned long rsi;
+    unsigned long rdi;
+    unsigned long rbp;
+    unsigned long rsp;
+
+    unsigned long r8;
+    unsigned long r9;
+    unsigned long r10;
+    unsigned long r11;
+    unsigned long r12;
+    unsigned long r13;
+    unsigned long r14;
+    unsigned long r15;
+
+    unsigned long rip;
+    unsigned long rflags;
+} _cpu_context;
+
+typedef _cpu_context *cpu_context_t;
+
+typedef struct {
     int x, y;
 } _cordination;
 
@@ -43,6 +69,18 @@ typedef _cmd *cmd_t;
 typedef _cmd **cmds_t;
 
 typedef struct {
+    u32 pid;
+    u32 ppid;
+
+    void (*entry_point)(void);
+
+    void *address_space;
+    void *stack;
+
+    cpu_context_t context;
+} process_t;
+
+typedef struct {
     /* Main HDD/USB FS */
     drive_t         hdd_handle;
 
@@ -63,6 +101,8 @@ typedef struct {
     /* Commands */
     cmds_t          commands;
     i32             cmd_len;
+
+    /* GUI Controls */
 } fsl_efi;
 
 extern fsl_efi *_FSLEFI_;
