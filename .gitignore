@@ -1,4 +1,5 @@
 third_party_libs
 /iso/*
+gnu-efi/*
 *.iso
 *.fd
