@@ -46,6 +46,7 @@ for file in ALL_FILES:
         -mno-stack-arg-probe \
         -lgnuefi -lefi \
         -I third_party_libs/gnu-efi/inc \
+        -I/usr/include/efi \
         -c {file} -o {file_name}"""
     )
     

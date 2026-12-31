@@ -2,6 +2,7 @@
 
 #include <efi.h>
 #include <efilib.h>
+
 extern int __FSL_DEBUG__;
 #ifndef _FSL_EFI_H
         #define _FSL_EFI_H
@@ -17,6 +18,7 @@ extern int __FSL_DEBUG__;
 /*
         Built-in Types
 */
+
 typedef signed char             i8;
 typedef signed short int        i16;
 
@@ -213,7 +215,7 @@ extern u16                      _OUTPUT_[1024];
 			@return: n/a
 			@note: Zero an entire memery block
 	*/
-	public fn               memzero(any p, size_t size);
+	public fn               memzero(any p, UINT64 size);
 
 	/*
 		@DOC
@@ -224,7 +226,7 @@ extern u16                      _OUTPUT_[1024];
 			@return: int
 			@note: Compare 2 memory block to match
 	*/
-	public int              mem_cmp(any src, any p, size_t size);
+	public int              mem_cmp(any src, any p, UINT64 size);
 
 	/*
 		@DOC
@@ -235,7 +237,7 @@ extern u16                      _OUTPUT_[1024];
 			@return: n/a
 			@note: Copy an entire memory block to another
 	*/
-	public fn               mem_cpy(any dest, any src, size_t size);
+	public fn               mem_cpy(any dest, any src, UINT64 size);
 
 	/*
 		@DOC
@@ -246,7 +248,7 @@ extern u16                      _OUTPUT_[1024];
 			@return: n/a
 			@note: Set a value to the whole memory block
 	*/
-	public fn               mem_set(any p, char ch, size_t size);
+	public fn               mem_set(any p, char ch, UINT64 size);
 #endif
 
 /*
@@ -280,7 +282,7 @@ extern u16                      _OUTPUT_[1024];
 
         typedef struct {
                 int     size;
-                size_t  length;
+                UINT64  length;
                 int     id;
         } __meta__;
 

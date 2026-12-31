@@ -12,7 +12,7 @@ typedef struct
 } _pdata;
 
 typedef _pdata location_t;
-typedef _pdata e_size_t;
+typedef _pdata e_UINT64;
 
 /* BG << 24 | FG << 16 | PIXEL << 8 */
 typedef u64		pixel_t;
@@ -21,7 +21,7 @@ typedef pixel_t *frame_t;
 typedef struct
 {
     location_t      location;   // Location Of the Element On Parent (X,Y)
-    e_size_t        size;       // Size of the element (X,Y)
+    e_UINT64        size;       // Size of the element (X,Y)
     frame_t			handle;     // Framebuffer
     u32	 			max_pixels; // Total Max Pixels
 } _element;
